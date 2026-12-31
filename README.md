@@ -1,28 +1,50 @@
 # ⚡ NetPulse AI — Intelligent Website, API & Network Monitoring
 
-<p align="center">
-  <img src="https://img.shields.io/badge/NetPulse-AI-00C9A7?style=for-the-badge&logo=activitypub&logoColor=white" />
-  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/Groq-AI-orange?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Supabase-Database-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" />
-  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" />
-</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/NetPulse-AI-00C9A7?style=for-the-badge&logo=activitypub&logoColor=white](https://img.shields.io/badge/NetPulse-AI-00C9A7?style=for-the-badge\&logo=activitypub\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/Groq-AI-orange?style=for-the-badge](https://img.shields.io/badge/Groq-AI-orange?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/Supabase-Database-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white](https://img.shields.io/badge/Supabase-Database-3ECF8E?style=for-the-badge\&logo=supabase\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge\&logo=docker\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)" />
+\</p>
 
-<p align="center">
-  <b>Detect Early. Understand Faster. Recover Smarter.</b>
-</p>
+\<p align="center">
+&#x20; \<b>Detect Early. Understand Faster. Recover Smarter.\</b>
+\</p>
 
-<p align="center">
-  An intelligent monitoring and incident management platform that combines statistical anomaly detection, AI-powered root-cause analysis, and automated recovery.
-</p>
+\<p align="center">
+&#x20; An intelligent monitoring and incident management platform combining statistical anomaly detection, AI-powered root-cause analysis, and automated recovery.
+\</p>
 
-<p align="center">
-  <a href="https://github.com/pankajkumar952/NetPulse">
-    <img src="https://img.shields.io/badge/Explore%20Repository-NetPulse%20AI-181717?style=for-the-badge&logo=github" />
-  </a>
-</p>
+\<p align="center">
+&#x20; \<a href="[https://netpulse-ai-api.onrender.com/](https://netpulse-ai-api.onrender.com/)">
+&#x20;   \<img src="[https://img.shields.io/badge/🚀\_LIVE_DEMO-Open_NetPulse_AI-00C9A7?style=for-the-badge&logo=render&logoColor=white](https://img.shields.io/badge/🚀_LIVE_DEMO-Open_NetPulse_AI-00C9A7?style=for-the-badge\&logo=render\&logoColor=white)" />
+&#x20; \</a>
+&#x20; \<a href="[https://github.com/pankajkumar952/NetPulse](https://github.com/pankajkumar952/NetPulse)">
+&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge\&logo=github)" />
+&#x20; \</a>
+\</p>
+
+---
+
+## 🌐 Live Demo
+
+\<details open>
+\<summary>\<b>🚀 Explore NetPulse AI Live\</b>\</summary>
+
+\<br/>
+
+**Live Application:** [https://netpulse-ai-api.onrender.com/](https://netpulse-ai-api.onrender.com/)
+
+**Deployment:** Render
+**Backend:** FastAPI
+**Frontend:** HTML, CSS, JavaScript
+
+Explore the monitoring dashboard, manage monitoring targets, view incidents, and experience the platform's monitoring and recovery interface.
+
+\</details>
 
 ---
 
@@ -44,19 +66,19 @@ The goal is to transform monitoring from passive alerting into intelligent incid
 
 ## ✨ Key Features
 
-| Feature | Description |
-|---|---|
-| 📡 Continuous Monitoring | Monitor HTTP, HTTPS, and TCP endpoints. |
-| 📊 Anomaly Detection | Detect unusual latency patterns using rolling Z-scores. |
-| 🤖 AI Root-Cause Analysis | Investigate incidents using Groq AI. |
-| 🧠 Intelligent Fallback | Rule-based analysis when AI is unavailable. |
-| 🔄 Automated Recovery | Execute configurable recovery webhooks. |
-| 🛡️ Recovery Protection | Prevent repeated recovery attempts using cooldowns and locks. |
-| 📈 Interactive Dashboard | Visualize target health, incidents, and recovery activity. |
-| 🔐 Authentication | Bearer-session authentication and login rate limiting. |
-| 💾 Incident Persistence | Optional Supabase PostgreSQL integration. |
-| 🐳 Containerization | Docker-based application deployment. |
-| ⚙️ CI/CD | Automated validation using GitHub Actions. |
+| Feature                   | Description                                                   |
+| ------------------------- | ------------------------------------------------------------- |
+| 📡 Continuous Monitoring  | Monitor HTTP, HTTPS, and TCP endpoints.                       |
+| 📊 Anomaly Detection      | Detect unusual latency patterns using rolling Z-scores.       |
+| 🤖 AI Root-Cause Analysis | Investigate incidents using Groq AI.                          |
+| 🧠 Intelligent Fallback   | Rule-based analysis when AI is unavailable.                   |
+| 🔄 Automated Recovery     | Execute configurable recovery webhooks.                       |
+| 🛡️ Recovery Protection   | Prevent repeated recovery attempts using cooldowns and locks. |
+| 📈 Interactive Dashboard  | Visualize target health, incidents, and recovery activity.    |
+| 🔐 Authentication         | Bearer-session authentication and login rate limiting.        |
+| 💾 Incident Persistence   | Optional Supabase PostgreSQL integration.                     |
+| 🐳 Containerization       | Docker-based application deployment.                          |
+| ⚙️ CI/CD                  | Automated validation using GitHub Actions.                    |
 
 ---
 
@@ -101,7 +123,7 @@ Integrates Groq AI using the `openai/gpt-oss-20b` model to investigate monitorin
 - `groq`
 - `rule_based_fallback`
 
-This ensures that incident analysis remains available even when the external AI service cannot be accessed.
+This ensures incident analysis remains available even when the external AI service cannot be accessed.
 
 ### 3. 🔄 Cooldown-Guarded Automated Recovery
 
@@ -210,20 +232,20 @@ flowchart TD
 
 ## 🛠️ Technology Stack
 
-| Category | Technologies |
-|---|---|
-| Programming Language | Python 3.11+ |
-| Backend Framework | FastAPI |
-| AI Integration | Groq API, GPT-OSS-20B |
-| Anomaly Detection | Rolling Statistics, Z-score |
-| Database | SQLite, Supabase PostgreSQL |
-| Frontend | HTML5, CSS3, JavaScript |
-| Authentication | Bearer Sessions |
-| Async Processing | Python asyncio |
-| Testing | Pytest |
-| Containerization | Docker |
-| CI/CD | GitHub Actions |
-| Deployment | Render |
+| Category             | Technologies                |
+| -------------------- | --------------------------- |
+| Programming Language | Python 3.11+                |
+| Backend Framework    | FastAPI                     |
+| AI Integration       | Groq API, GPT-OSS-20B       |
+| Anomaly Detection    | Rolling Statistics, Z-score |
+| Database             | SQLite, Supabase PostgreSQL |
+| Frontend             | HTML5, CSS3, JavaScript     |
+| Authentication       | Bearer Sessions             |
+| Async Processing     | Python asyncio              |
+| Testing              | Pytest                      |
+| Containerization     | Docker                      |
+| CI/CD                | GitHub Actions              |
+| Deployment           | Render                      |
 
 ---
 
@@ -362,7 +384,7 @@ uvicorn app.main:app --reload --port 8000
 
 Open the monitoring dashboard:
 
-**http://127.0.0.1:8000/**
+[**http://127.0.0.1:8000/**](http://127.0.0.1:8000/)
 
 FastAPI automatically serves the frontend dashboard.
 
@@ -386,18 +408,18 @@ python probe_runner.py --interval 5
 
 ## ⚙️ Configuration Reference
 
-| Environment Variable | Purpose |
-|---|---|
-| `GROQ_API_KEY` | Enables AI-powered incident analysis. |
-| `SUPABASE_URL` | Supabase project URL. |
-| `SUPABASE_SERVICE_KEY` | Supabase service credentials. |
-| `AUTOPROBE_ENABLED` | Enables automatic monitoring. |
-| `AUTOPROBE_INTERVAL` | Monitoring interval in seconds. |
-| `AUTOPROBE_TARGETS` | Default TCP monitoring targets. |
-| `RECOVERY_COOLDOWN_SECONDS` | Recovery cooldown duration. |
-| `INCIDENT_COOLDOWN_SECONDS` | Incident processing cooldown. |
-| `MAX_TARGETS` | Maximum monitoring targets. |
-| `ALLOWED_ORIGINS` | Allowed browser origins. |
+| Environment Variable        | Purpose                               |
+| --------------------------- | ------------------------------------- |
+| `GROQ_API_KEY`              | Enables AI-powered incident analysis. |
+| `SUPABASE_URL`              | Supabase project URL.                 |
+| `SUPABASE_SERVICE_KEY`      | Supabase service credentials.         |
+| `AUTOPROBE_ENABLED`         | Enables automatic monitoring.         |
+| `AUTOPROBE_INTERVAL`        | Monitoring interval in seconds.       |
+| `AUTOPROBE_TARGETS`         | Default TCP monitoring targets.       |
+| `RECOVERY_COOLDOWN_SECONDS` | Recovery cooldown duration.           |
+| `INCIDENT_COOLDOWN_SECONDS` | Incident processing cooldown.         |
+| `MAX_TARGETS`               | Maximum monitoring targets.           |
+| `ALLOWED_ORIGINS`           | Allowed browser origins.              |
 
 ---
 
@@ -405,19 +427,19 @@ python probe_runner.py --interval 5
 
 NetPulse AI exposes RESTful endpoints through FastAPI.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Serves monitoring dashboard. |
-| GET | `/health` | Public application health. |
-| GET | `/api/config` | Public UI configuration. |
-| GET | `/api/metrics` | Target metrics and recovery counts. |
-| GET | `/api/targets` | Latest target status. |
-| POST | `/api/targets` | Add monitoring target. |
-| DELETE | `/api/targets/{name}` | Remove user-added target. |
-| GET | `/api/incidents` | Retrieve recent incidents. |
-| DELETE | `/api/incidents` | Clear in-memory incident log. |
-| POST | `/api/recovery/reset/{target}` | Reset target recovery cooldown. |
-| POST | `/api/ingest` | Submit monitoring telemetry. |
+| Method | Endpoint                       | Description                         |
+| ------ | ------------------------------ | ----------------------------------- |
+| GET    | `/`                            | Serves monitoring dashboard.        |
+| GET    | `/health`                      | Public application health.          |
+| GET    | `/api/config`                  | Public UI configuration.            |
+| GET    | `/api/metrics`                 | Target metrics and recovery counts. |
+| GET    | `/api/targets`                 | Latest target status.               |
+| POST   | `/api/targets`                 | Add monitoring target.              |
+| DELETE | `/api/targets/{name}`          | Remove user-added target.           |
+| GET    | `/api/incidents`               | Retrieve recent incidents.          |
+| DELETE | `/api/incidents`               | Clear in-memory incident log.       |
+| POST   | `/api/recovery/reset/{target}` | Reset target recovery cooldown.     |
+| POST   | `/api/ingest`                  | Submit monitoring telemetry.        |
 
 **Authentication:** Protected endpoints require a valid bearer session.
 
@@ -527,20 +549,11 @@ Security is treated as an essential part of monitoring and automated recovery.
 
 ## 👨‍💻 Author
 
-<p align="center">
-  <b>Er. Pankaj Kumar</b>
-  <br/>
-  Full Stack Developer | Software Engineer | AI Enthusiast
-  <br/><br/>
-  <a href="https://github.com/pankajkumar952">
-    <img src="https://img.shields.io/badge/GitHub-Pankaj%20Kumar-181717?style=for-the-badge&logo=github" />
-  </a>
-  <a href="https://www.linkedin.com/in/pankaj-kumar-0b82a8238/">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" />
-  </a>
-</p>
+\<p align="center">   \<b>Er. Pankaj Kumar\</b>   \<br/>   Full Stack Developer | Software Engineer | AI Enthusiast   \<br/>\<br/>   \<a href="[https://github.com/pankajkumar952](https://github.com/pankajkumar952)">     \<img src="[https://img.shields.io/badge/GitHub-Pankaj%20Kumar-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Pankaj%20Kumar-181717?style=for-the-badge\&logo=github)" />   \</a>   \<a href="[https://www.linkedin.com/in/pankaj-kumar-0b82a8238/](https://www.linkedin.com/in/pankaj-kumar-0b82a8238/)">     \<img src="[https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge\&logo=linkedin)" />   \</a> \</p>
 
 **Repository:** [NetPulse AI – GitHub](https://github.com/pankajkumar952/NetPulse)
+
+**Live Application:** [https://netpulse-ai-api.onrender.com/](https://netpulse-ai-api.onrender.com/)
 
 ---
 
@@ -552,10 +565,10 @@ Copyright © 2026 Er. Pankaj Kumar.
 
 ---
 
-<p align="center">
-  <b>⚡ NetPulse AI</b>
-  <br/>
-  <i>Detect Early. Understand Faster. Recover Smarter.</i>
-  <br/><br/>
-  Made with ❤️ by <b>Er. Pankaj Kumar</b>
-</p>
+\<p align="center">
+&#x20; \<b>⚡ NetPulse AI\</b>
+&#x20; \<br/>
+&#x20; \<i>Detect Early. Understand Faster. Recover Smarter.\</i>
+&#x20; \<br/>\<br/>
+&#x20; Made with ❤️ by \<b>Er. Pankaj Kumar\</b>
+\</p>
