@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetPulse AI — Monitoring & Recovery Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    #chat-panel {
+      transform-origin: bottom right;
+      animation: chat-panel-enter 180ms ease-out;
+    }
+    #chat-toggle .bot-avatar {
+      animation: bot-float 2.8s ease-in-out infinite;
+      filter: drop-shadow(0 8px 12px rgba(34, 211, 238, .28));
+    }
+    #chat-toggle::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 1px solid rgba(34, 211, 238, .34);
+      border-radius: 9999px;
+      animation: bot-pulse 2.2s ease-out infinite;
+      pointer-events: none;
+    }
+    #chat-toggle {
+      position: relative;
+    }
+    .chat-typing {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 18px;
+    }
+    .chat-typing span {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: #67e8f9;
+      animation: typing-dot 1.2s ease-in-out infinite;
+    }
+    .chat-typing span:nth-child(2) { animation-delay: 150ms; }
+    .chat-typing span:nth-child(3) { animation-delay: 300ms; }
+    @keyframes bot-float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(-2deg); }
+    }
+    @keyframes bot-pulse {
+      0% { transform: scale(.96); opacity: .75; }
+      70%, 100% { transform: scale(1.12); opacity: 0; }
+    }
+    @keyframes chat-panel-enter {
+      from { opacity: 0; transform: translateY(10px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes typing-dot {
+      0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #chat-panel, #chat-toggle .bot-avatar, #chat-toggle::after, .chat-typing span {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <div id="auth-modal" class="fixed inset-0 z-[100] hidden items-center justify-center overflow-y-auto bg-slate-950/95 px-4 py-4 backdrop-blur-sm">
+    <div class="max-h-[calc(100vh_-_2rem)] w-full max-w-sm overflow-y-auto rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-2xl sm:p-6">
+      <div class="mb-5 flex items-center gap-3">
+        <div class="grid h-12 w-12 place-items-center rounded-2xl bg-cyan-500/15 text-cyan-300">
+          <svg viewBox="0 0 64 64" class="h-9 w-9" aria-hidden="true">
+            <rect x="13" y="20" width="38" height="28" rx="12" fill="#38bdf8" stroke="#e2e8f0" stroke-width="3"/>
+            <rect x="19" y="27" width="26" height="14" rx="7" fill="#1e3a8a"/>
+            <circle cx="27" cy="34" r="3" fill="#67e8f9"/>
+            <circle cx="37" cy="34" r="3" fill="#67e8f9"/>
+            <path d="M32 20v-7M28 13h8" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="10" r="3" fill="#22d3ee"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold">NetPulse AI</h2>
+          <p class="text-xs text-slate-400">Sign in to monitor and recover</p>
+        </div>
+      </div>
+      <div class="mb-4 grid grid-cols-2 rounded-lg border border-slate-700 bg-slate-950 p-1">
+        <button id="auth-tab-login" type="button" class="min-h-11 rounded-md bg-cyan-600 py-2 text-xs font-semibold text-white">Login</button>
+        <button id="auth-tab-register" type="button" class="min-h-11 rounded-md py-2 text-xs font-semibold text-slate-400 hover:text-white">Register</button>
+      </div>
+      <form id="login-form">
+        <label class="block text-xs font-medium text-slate-300" for="auth-username">Username</label>
+        <input id="auth-username" autocomplete="username" required
+          class="mt-1 mb-3 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm outline-none focus:border-cyan-500" />
+        <label class="block text-xs font-medium text-slate-300" for="auth-password">Password</label>
+        <input id="auth-password" type="password" autocomplete="current-password" required
+          class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm outline-none focus:border-cyan-500" />
+        <p id="auth-error" class="mt-3 hidden rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300"></p>
+        <button type="submit" class="mt-4 min-h-11 w-full rounded-lg bg-cyan-600 py-2.5 text-sm font-semibold hover:bg-cyan-500">Sign in</button>
+      </form>
+      <form id="register-form" class="hidden">
+        <label class="block text-xs font-medium text-slate-300" for="register-username">Username</label>
+        <input id="register-username" autocomplete="username" minlength="3" maxlength="40" required
+          class="mt-1 mb-3 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm outline-none focus:border-cyan-500" />
+        <label class="block text-xs font-medium text-slate-300" for="register-password">Password</label>
+        <input id="register-password" type="password" autocomplete="new-password" minlength="8" maxlength="200" required
+          class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm outline-none focus:border-cyan-500" />
+        <p id="register-error" class="mt-3 hidden rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300"></p>
+        <button type="submit" class="mt-4 min-h-11 w-full rounded-lg bg-cyan-600 py-2.5 text-sm font-semibold hover:bg-cyan-500">Create account</button>
+      </form>
+    </div>
+  </div>
+  <div class="mx-auto max-w-6xl space-y-6 px-4 py-8">
+    <!-- Header -->
+    <header class="flex flex-col gap-4 border-b border-slate-800 pb-5 md:flex-row md:items-center md:justify-between">
+      <div class="min-w-0 md:flex-1">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-3 w-3 shrink-0 rounded-full bg-emerald-400 animate-pulse" id="status-dot"></span>
+          <h1 class="min-w-0 break-words text-2xl font-bold tracking-tight">NetPulse AI — Monitoring &amp; Recovery Dashboard</h1>
+        </div>
+        <p class="text-sm text-slate-400 mt-1">
+          Rolling Z-score anomaly detection &bull; AI root-cause triage &bull; Cooldown-guarded recovery
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 md:shrink-0">
+        <span id="mode-badge" class="px-3 py-1 rounded-full text-xs font-medium bg-amber-500/20 text-amber-300 border border-amber-500/30">
+          Checking API...
+        </span>
+        <button id="btn-logout"
+          class="hidden min-h-11 rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-rose-500/40 hover:text-rose-300">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- Toast banner -->
+    <div id="toast" class="hidden rounded-lg px-4 py-2 text-xs font-medium border"></div>
+
+    <!-- Controls & KPIs -->
+    <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <p class="text-xs uppercase tracking-wider text-slate-400">Monitored Targets</p>
+        <p id="kpi-targets" class="text-3xl font-bold mt-1">0</p>
+        <p id="kpi-target-breakdown" class="text-xs text-slate-500 mt-1">0 healthy &bull; 0 degraded</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <p class="text-xs uppercase tracking-wider text-slate-400">Incidents Logged</p>
+        <p id="kpi-incidents" class="text-3xl font-bold mt-1 text-rose-400">0</p>
+        <p id="kpi-recoveries" class="text-xs text-slate-500 mt-1">0 sim &bull; 0 exec &bull; 0 skip</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <p class="text-xs uppercase tracking-wider text-slate-400">Recovery Cooldown</p>
+        <p id="kpi-cooldown" class="text-3xl font-bold mt-1 text-cyan-400">60s</p>
+        <p class="text-xs text-slate-500 mt-1">Per-target atomic guard</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-2">
+        <button id="btn-spike"
+          class="min-h-11 w-full rounded-lg bg-cyan-600 px-3 py-2 text-sm font-semibold transition hover:bg-cyan-500 active:bg-cyan-700">
+          Simulate Spike / Dry-Run Recovery
+        </button>
+        <div class="flex gap-2">
+          <button id="btn-normal"
+            class="min-h-11 flex-1 rounded-lg bg-slate-800 px-2 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-700">
+            Normal Probe
+          </button>
+          <button id="btn-clear"
+            class="min-h-11 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-rose-900/60"
+            title="Clear incident log">
+            Clear
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="rounded-xl border border-slate-800 bg-slate-900 p-4 sm:p-5">
+      <div class="mb-4">
+        <h2 class="text-lg font-semibold">Add website</h2>
+        <p class="mt-1 text-sm text-slate-400">Monitor a public website URL or a TCP host:port.</p>
+      </div>
+      <form id="target-add-form" class="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] sm:items-end">
+        <div class="min-w-0">
+          <label for="target-name" class="mb-1 block text-xs font-medium text-slate-300">Name</label>
+          <input id="target-name" name="name" required maxlength="60" pattern="(?=.*[A-Za-z0-9])(?:[A-Za-z0-9._]|-){1,60}"
+            autocomplete="off" placeholder="my-website"
+            title="Use 1-60 letters, numbers, dots, dashes, or underscores; no spaces."
+            aria-describedby="target-name-help"
+            class="min-h-11 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm outline-none focus:border-cyan-500" />
+        </div>
+        <div class="min-w-0">
+          <label for="target-address" class="mb-1 block text-xs font-medium text-slate-300">URL or host:port</label>
+          <input id="target-address" name="address" required maxlength="2048"
+            placeholder="https://example.com or example.com:443"
+            class="min-h-11 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm outline-none focus:border-cyan-500" />
+        </div>
+        <button type="submit" class="min-h-11 rounded-lg bg-cyan-600 px-5 py-2 text-sm font-semibold hover:bg-cyan-500">Add</button>
+      </form>
+      <p id="target-name-help" class="mt-2 text-[11px] text-slate-500">Use letters, numbers, dots, dashes, or underscores (no spaces). Names must be unique.</p>
+      <p id="target-form-message" role="status" aria-live="polite" class="mt-3 hidden break-words rounded-lg border px-3 py-2 text-sm"></p>
+    </section>
+
+    <!-- Live Targets Grid -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-semibold">Live Endpoint Status</h2>
+        <span class="text-xs text-slate-500" id="last-poll">Waiting for data...</span>
+      </div>
+      <div id="targets-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- Incidents & Audit Log -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-semibold">Recent Incidents &amp; Recovery Log</h2>
+        <select id="filter-target"
+          class="min-h-11 max-w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1 text-xs text-slate-200 focus:outline-none focus:border-cyan-500">
+          <option value="">All targets</option>
+        </select>
+      </div>
+      <div id="incidents-list" class="divide-y divide-slate-800"></div>
+    </section>
+
+    <footer class="mt-2 rounded-xl border border-slate-800 bg-slate-900/60 px-5 py-3">
+      <div class="flex flex-col gap-2 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; 2026 <span class="font-semibold text-slate-300">Er. Pankaj Kumar</span>. All rights reserved.</p>
+        <div class="flex flex-wrap items-center gap-3">
+          <span>NetPulse AI v1.2</span>
+          <span class="h-3 w-px bg-slate-700"></span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            FastAPI connected
+          </span>
+          <span id="footer-integrations" class="text-slate-400">Local fallback</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- Floating NetPulse AI Chatbot Widget -->
+  <div id="chat-container" class="mx-auto mt-4 flex w-full max-w-6xl flex-col items-end gap-3 px-4 pb-6 lg:fixed lg:bottom-5 lg:right-5 lg:z-50 lg:mx-0 lg:mt-0 lg:w-auto lg:max-w-none lg:px-0 lg:pb-0">
+    <div id="chat-panel" class="hidden max-h-[calc(100vh_-_2rem)] w-[calc(100vw_-_2rem)] max-w-[26rem] flex flex-col overflow-hidden rounded-2xl border border-cyan-400/20 bg-slate-950/95 shadow-[0_24px_70px_rgba(2,132,199,.25)] backdrop-blur-xl sm:w-[22rem] lg:w-[26rem] lg:max-h-[38rem]">
+      <div class="px-4 py-3 bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/40 border-b border-cyan-400/15 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="relative h-11 w-11 overflow-hidden rounded-full border border-cyan-300/30 bg-cyan-950">
+            <img src="/assets/netpulse-bot.png" alt="NetPulse AI bot" class="h-full w-full object-cover object-center" />
+            <span class="absolute bottom-0.5 right-0.5 h-2.5 w-2.5 rounded-full border-2 border-slate-900 bg-emerald-400"></span>
+          </span>
+          <div>
+            <p class="text-sm font-semibold text-white">NetPulse AI Assistant</p>
+            <p class="text-[11px] text-emerald-300">Online &bull; Live monitoring support</p>
+          </div>
+        </div>
+        <button id="chat-close" class="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-xl text-slate-400 hover:bg-slate-800 hover:text-white" aria-label="Close assistant">&times;</button>
+      </div>
+      <div class="flex justify-end gap-2 border-b border-slate-800 px-3 py-2">
+        <button id="chat-history-toggle" type="button" aria-expanded="false"
+          class="min-h-11 rounded-lg border border-slate-700 px-3 py-2 text-xs font-medium text-cyan-300 hover:bg-slate-800">History</button>
+        <button id="chat-clear" type="button"
+          class="min-h-11 rounded-lg border border-rose-500/30 px-3 py-2 text-xs font-medium text-rose-300 hover:bg-rose-500/10">Clear Chat</button>
+      </div>
+      <div id="chat-messages" class="p-3 space-y-2.5 overflow-y-auto flex-1 text-xs max-h-64">
+        <div class="bg-slate-800 text-slate-200 rounded-xl px-3 py-2">
+          Hello! I am the <strong>NetPulse AI Assistant</strong>. Ask me who created this website, what it does, how it works, or what benefits it provides.
+        </div>
+      </div>
+      <div id="chat-history-view" class="hidden p-3 space-y-2 overflow-y-auto flex-1 text-xs max-h-64"></div>
+      <div id="chat-chips" class="px-3 pb-2 flex flex-wrap gap-1.5">
+        <button class="chat-chip min-h-11 rounded-full border border-slate-700 bg-slate-800 px-3 py-1 text-[10px] text-cyan-300 hover:bg-slate-700">Who created this?</button>
+        <button class="chat-chip min-h-11 rounded-full border border-slate-700 bg-slate-800 px-3 py-1 text-[10px] text-cyan-300 hover:bg-slate-700">What is this website?</button>
+        <button class="chat-chip min-h-11 rounded-full border border-slate-700 bg-slate-800 px-3 py-1 text-[10px] text-cyan-300 hover:bg-slate-700">How does it work?</button>
+        <button class="chat-chip min-h-11 rounded-full border border-slate-700 bg-slate-800 px-3 py-1 text-[10px] text-cyan-300 hover:bg-slate-700">What are the benefits?</button>
+        <button class="chat-chip min-h-11 rounded-full border border-slate-700 bg-slate-800 px-3 py-1 text-[10px] text-cyan-300 hover:bg-slate-700">What is the live status?</button>
+      </div>
+      <form id="chat-form" class="p-3 border-t border-slate-800 flex gap-2">
+        <input id="chat-input" type="text" placeholder="Ask a question..."
+          class="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-cyan-500" />
+        <button type="submit" class="min-h-11 rounded-lg bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500">Send</button>
+      </form>
+    </div>
+    <button id="chat-toggle"
+      class="group flex min-h-11 items-center rounded-full border border-cyan-300/30 bg-slate-900/95 p-1.5 text-sm font-semibold text-white shadow-[0_12px_35px_rgba(8,145,178,.35)] transition hover:-translate-y-0.5 hover:border-cyan-300/60 hover:shadow-[0_16px_42px_rgba(8,145,178,.45)]"
+      aria-label="Open NetPulse AI assistant">
+      <span class="bot-avatar relative h-12 w-12 overflow-hidden rounded-full border border-cyan-300/40 bg-cyan-950">
+        <img src="/assets/netpulse-bot.png" alt="" class="h-full w-full object-cover object-center" />
+        <span class="absolute bottom-0.5 right-0.5 h-3 w-3 rounded-full border-2 border-slate-900 bg-emerald-400"></span>
+      </span>
+      <span class="sr-only">Ask NetPulse AI</span>
+    </button>
+  </div>
+
+  <script>
+    const COOLDOWN_S = 60;
+    let demoMode = false;
+    let authToken = sessionStorage.getItem("netpulse_auth_token") || "";
+    let liveTargets = [];
+    let liveIncidents = [];
+    let registrationEnabled = false;
+    let authEnabled = true;
+    const CHAT_WELCOME = {
+      role: "bot",
+      text: "Hello! I am the **NetPulse AI Assistant**. Ask me who created this website, what it does, how it works, or what benefits it provides.",
+      sourceLabel: "",
+    };
+    let chatMessages = [{ ...CHAT_WELCOME }];
+    let chatHistory = [];
+    let chatGeneration = 0;
+    let chatHistoryOpen = false;
+
+    function authHeaders(extra = {}) {
+      return authToken ? { ...extra, Authorization: `Bearer ${authToken}` } : extra;
+    }
+
+    function showLogin(show) {
+      const modal = document.getElementById("auth-modal");
+      modal.classList.toggle("hidden", !show);
+      modal.classList.toggle("flex", show);
+    }
+
+    async function checkAuth() {
+      if (!authEnabled) {
+        document.getElementById("btn-logout").classList.add("hidden");
+        showLogin(false);
+        await poll();
+        return;
+      }
+      try {
+        if (!authToken) throw new Error("No session");
+        const res = await fetch(`${apiBase()}/api/auth/me`, { headers: authHeaders() });
+        if (!res.ok) throw new Error("Invalid session");
+        document.getElementById("btn-logout").classList.remove("hidden");
+        showLogin(false);
+        poll();
+      } catch {
+        authToken = "";
+        sessionStorage.removeItem("netpulse_auth_token");
+        document.getElementById("btn-logout").classList.add("hidden");
+        showLogin(true);
+      }
+    }
+
+    const demoHistory = {
+      "core-router-01": [22, 24, 21, 23, 25, 22],
+      "edge-gateway-hyd": [26, 28, 25, 27, 29, 26],
+      "auth-service": [19, 20, 18, 21, 19, 20],
+    };
+    const demoLastRecovery = {};
+    const demoTargets = {
+      "core-router-01": { target: "core-router-01", last_latency_ms: 22.4, last_error_rate: 0.0, samples: 6, z_score: 0.12, status: "healthy", cooldown_remaining_s: 0 },
+      "edge-gateway-hyd": { target: "edge-gateway-hyd", last_latency_ms: 27.1, last_error_rate: 0.0, samples: 6, z_score: 0.25, status: "healthy", cooldown_remaining_s: 0 },
+      "auth-service": { target: "auth-service", last_latency_ms: 19.6, last_error_rate: 0.0, samples: 6, z_score: -0.05, status: "healthy", cooldown_remaining_s: 0 },
+    };
+    let demoIncidents = [];
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg, kind = "info") {
+      const el = document.getElementById("toast");
+      const styles = {
+        info: "bg-cyan-500/15 text-cyan-200 border-cyan-500/30",
+        error: "bg-rose-500/15 text-rose-200 border-rose-500/30",
+        ok: "bg-emerald-500/15 text-emerald-200 border-emerald-500/30",
+      };
+      el.className = `rounded-lg px-4 py-2 text-xs font-medium border ${styles[kind] || styles.info}`;
+      el.textContent = msg;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 4000);
+    }
+
+    function apiBase() {
+      return window.location.origin;
+    }
+
+    function setBadge(online) {
+      const badge = document.getElementById("mode-badge");
+      const dot = document.getElementById("status-dot");
+      if (online) {
+        badge.textContent = "Live API Connected";
+        badge.className = "px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+        dot.className = "inline-flex h-3 w-3 rounded-full bg-emerald-400 animate-pulse";
+      } else {
+        badge.textContent = "In-Browser Demo Mode";
+        badge.className = "px-3 py-1 rounded-full text-xs font-medium bg-amber-500/20 text-amber-300 border border-amber-500/30";
+        dot.className = "inline-flex h-3 w-3 rounded-full bg-amber-400";
+      }
+    }
+
+    function syncFilterOptions(targets) {
+      const sel = document.getElementById("filter-target");
+      const current = sel.value;
+      const names = [...new Set(targets.map(t => t.target))].sort();
+      sel.innerHTML = `<option value="">All targets</option>` +
+        names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+      if (names.includes(current)) sel.value = current;
+    }
+
+    function renderMetrics(targets, incidents, cooldownS) {
+      document.getElementById("kpi-targets").textContent = targets.length;
+      const healthy = targets.filter(t => t.status === "healthy").length;
+      const degraded = targets.filter(t => t.status === "degraded").length;
+      document.getElementById("kpi-target-breakdown").textContent = `${healthy} healthy • ${degraded} degraded`;
+
+      document.getElementById("kpi-incidents").textContent = incidents.length;
+      const sim = incidents.filter(i => i.recovery?.status === "simulated").length;
+      const exec = incidents.filter(i => i.recovery?.status === "executed").length;
+      const skip = incidents.filter(i => i.recovery?.status === "skipped").length;
+      document.getElementById("kpi-recoveries").textContent = `${sim} sim • ${exec} exec • ${skip} skip`;
+      document.getElementById("kpi-cooldown").textContent = `${cooldownS}s`;
+    }
+
+    function renderTargets(targets) {
+      syncFilterOptions(targets);
+      const grid = document.getElementById("targets-grid");
+      if (!targets.length) {
+        grid.innerHTML = `<div class="col-span-3 text-sm text-slate-400 bg-slate-900 border border-slate-800 rounded-xl p-5">No targets reported yet. Click a probe button above or run <code>simulator.py</code>.</div>`;
+        return;
+      }
+      grid.innerHTML = targets.map(t => {
+        const badgeColor = t.status === "degraded"
+          ? "bg-rose-500/20 text-rose-300 border-rose-500/30"
+          : t.status === "warming_up"
+          ? "bg-amber-500/20 text-amber-300 border-amber-500/30"
+          : "bg-emerald-500/20 text-emerald-300 border-emerald-500/30";
+        const cdNote = t.cooldown_remaining_s > 0
+          ? `<span class="text-[11px] text-amber-300">Cooldown: ${escapeHtml(t.cooldown_remaining_s)}s</span>`
+          : `<span class="text-[11px] text-slate-500">Samples: ${escapeHtml(t.samples)}</span>`;
+        const httpNote = Number.isInteger(t.last_http_status)
+          ? `<span class="text-[11px] text-slate-400">HTTP ${escapeHtml(t.last_http_status)}</span>`
+          : "";
+        return `
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="min-w-0 break-all font-mono text-sm font-semibold">${escapeHtml(t.target)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-medium border ${badgeColor}">${escapeHtml(t.status)}</span>
+            </div>
+            ${t.user_added && t.address ? `<p class="break-all text-[11px] text-slate-500">${escapeHtml(t.address)}</p>` : ""}
+            <div class="grid grid-cols-3 gap-2 text-xs pt-1">
+              <div><p class="text-slate-500">Latency</p><p class="font-semibold">${escapeHtml(t.last_latency_ms)}ms</p></div>
+              <div><p class="text-slate-500">Error Rate</p><p class="font-semibold">${(Number(t.last_error_rate || 0) * 100).toFixed(0)}%</p></div>
+              <div><p class="text-slate-500">Z-Score</p><p class="font-semibold">${escapeHtml(t.z_score)}</p></div>
+            </div>
+            <div class="pt-1 flex justify-between items-center">${cdNote}${httpNote}</div>
+            <div class="flex justify-end border-t border-slate-800 pt-2">
+              <button type="button" data-remove-target="${escapeHtml(t.target)}"
+                ${t.user_added ? "" : 'disabled title="Environment-configured targets cannot be removed here"'}
+                class="min-h-11 rounded-lg border border-rose-500/30 px-3 py-2 text-xs font-medium text-rose-300 hover:bg-rose-500/10 disabled:cursor-not-allowed disabled:opacity-40">
+                Remove
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderIncidents(incidents) {
+      const filterTarget = document.getElementById("filter-target").value;
+      const filtered = filterTarget ? incidents.filter(i => i.target === filterTarget) : incidents;
+      const list = document.getElementById("incidents-list");
+      if (!filtered.length) {
+        list.innerHTML = `<div class="p-6 text-sm text-slate-400">No anomalies logged${filterTarget ? ` for <strong>${escapeHtml(filterTarget)}</strong>` : ""}. Click <strong>Simulate Spike / Dry-Run Recovery</strong> to test detection and cooldown protection.</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(inc => {
+        const recStatus = inc.recovery?.status || "unknown";
+        const recColor = recStatus === "simulated" || recStatus === "executed"
+          ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/30"
+          : recStatus === "skipped"
+          ? "bg-amber-500/20 text-amber-300 border-amber-500/30"
+          : "bg-rose-500/20 text-rose-300 border-rose-500/30";
+        const reason = inc.recovery?.reason ? ` (${escapeHtml(inc.recovery.reason)})` : "";
+        const srcBadge = inc.analysis_source === "groq"
+          ? `<span class="px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 text-[10px] border border-violet-500/30">Groq AI</span>`
+          : `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] border border-slate-700">Rule Fallback</span>`;
+        const ts = inc.timestamp ? new Date(inc.timestamp).toLocaleString() : "";
+        return `
+          <div class="min-w-0 p-4 space-y-1.5 hover:bg-slate-800/40 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-sm font-semibold text-white">${escapeHtml(inc.target)}</span>
+                <span class="text-xs text-rose-400">${escapeHtml(inc.latency_ms)}ms &bull; err=${(Number(inc.error_rate || 0) * 100).toFixed(0)}% &bull; z=${escapeHtml(inc.z_score)}</span>
+                ${srcBadge}
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border ${recColor}">
+                recovery: ${escapeHtml(recStatus)}${reason}
+              </span>
+            </div>
+            <p class="break-words text-sm text-slate-300">${escapeHtml(inc.analysis)}</p>
+            <p class="text-[11px] text-slate-500">${escapeHtml(ts)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function localIngest(payload) {
+      const hist = demoHistory[payload.target] || (demoHistory[payload.target] = []);
+      let z = 0, isAnomaly = false;
+      if (hist.length >= 5) {
+        const avg = hist.reduce((a, b) => a + b, 0) / hist.length;
+        const rawStd = Math.sqrt(hist.reduce((a, b) => a + (b - avg) ** 2, 0) / hist.length);
+        const effectiveStd = Math.max(rawStd, avg * 0.05, 1.0);
+        z = Number(((payload.latency_ms - avg) / effectiveStd).toFixed(2));
+        isAnomaly = z >= 2.5;
+      }
+      hist.push(payload.latency_ms);
+      if (hist.length > 50) hist.shift();
+
+      const trigger = isAnomaly || payload.error_rate >= 0.2;
+      const now = Date.now() / 1000;
+      let cdRemaining = 0;
+
+      if (trigger) {
+        const last = demoLastRecovery[payload.target] || 0;
+        let rec;
+        if (last && now - last < COOLDOWN_S) {
+          cdRemaining = Math.max(1, Math.ceil(COOLDOWN_S - (now - last)));
+          rec = { status: "skipped", reason: `cooldown_active (${cdRemaining}s left)`, target: payload.target };
+        } else {
+          demoLastRecovery[payload.target] = now;
+          cdRemaining = COOLDOWN_S;
+          rec = { status: "simulated", action: "restart_and_verify", target: payload.target };
+        }
+        const analysis = payload.error_rate >= 0.2
+          ? `Elevated failure rate (${(payload.error_rate * 100).toFixed(0)}%) on ${payload.target}. Run dry-run/webhook restart and re-verify TCP/HTTP health.`
+          : `Latency anomaly (z=${z}) on ${payload.target}. Inspect upstream transit, interface drops, and worker saturation.`;
+        demoIncidents.unshift({
+          timestamp: new Date().toISOString(),
+          target: payload.target,
+          latency_ms: payload.latency_ms,
+          error_rate: payload.error_rate,
+          z_score: z,
+          analysis,
+          analysis_source: "rule_based_fallback",
+          recovery: rec,
+        });
+        if (demoIncidents.length > 50) demoIncidents.pop();
+      } else if (demoLastRecovery[payload.target]) {
+        const elapsed = now - demoLastRecovery[payload.target];
+        cdRemaining = elapsed < COOLDOWN_S ? Math.max(1, Math.ceil(COOLDOWN_S - elapsed)) : 0;
+      }
+
+      demoTargets[payload.target] = {
+        target: payload.target,
+        last_latency_ms: payload.latency_ms,
+        last_error_rate: payload.error_rate,
+        samples: hist.length,
+        z_score: z,
+        status: trigger ? "degraded" : "healthy",
+        cooldown_remaining_s: cdRemaining,
+      };
+      const tList = Object.values(demoTargets);
+      renderMetrics(tList, demoIncidents, COOLDOWN_S);
+      renderTargets(tList);
+      renderIncidents(demoIncidents);
+    }
+
+    async function poll() {
+      try {
+        const [incRes, tgtRes, metricsRes, healthRes] = await Promise.all([
+          fetch(`${apiBase()}/api/incidents?limit=100`, { headers: authHeaders() }),
+          fetch(`${apiBase()}/api/targets`, { headers: authHeaders() }),
+          fetch(`${apiBase()}/api/metrics`, { headers: authHeaders() }),
+          fetch(`${apiBase()}/health`),
+        ]);
+        if ([incRes, tgtRes, metricsRes].some(response => response.status === 401)) {
+          authToken = "";
+          sessionStorage.removeItem("netpulse_auth_token");
+          document.getElementById("btn-logout").classList.add("hidden");
+          showLogin(true);
+          return;
+        }
+        if (!incRes.ok || !tgtRes.ok || !metricsRes.ok || !healthRes.ok) throw new Error("API error");
+        demoMode = false;
+        setBadge(true);
+        const incData = await incRes.json();
+        const tgtData = await tgtRes.json();
+        const hData = await healthRes.json();
+        const metrics = await metricsRes.json();
+        const tList = tgtData.targets || [];
+        const iList = incData.incidents || [];
+        const integrationText = [
+          metrics.groq_configured ? "Groq AI" : "Rule fallback",
+          metrics.supabase_configured ? "Supabase" : "In-memory",
+          metrics.autoprobe_enabled ? "Auto probes" : "Manual probes",
+        ].join(" • ");
+        document.getElementById("footer-integrations").textContent = integrationText;
+        liveTargets = tList;
+        liveIncidents = iList;
+        renderMetrics(tList, iList, metrics.cooldown_s);
+        renderTargets(tList);
+        renderIncidents(iList);
+      } catch {
+        demoMode = true;
+        setBadge(false);
+        const now = Date.now() / 1000;
+        const tList = Object.values(demoTargets).map(t => {
+          const last = demoLastRecovery[t.target];
+          const rem = last && now - last < COOLDOWN_S ? Math.max(1, Math.ceil(COOLDOWN_S - (now - last))) : 0;
+          return { ...t, cooldown_remaining_s: rem };
+        });
+        renderMetrics(tList, demoIncidents, COOLDOWN_S);
+        renderTargets(tList);
+        renderIncidents(demoIncidents);
+      }
+      document.getElementById("last-poll").textContent = `Updated ${new Date().toLocaleTimeString()}`;
+    }
+
+    async function sendProbe(payload) {
+      if (demoMode) {
+        localIngest(payload);
+        showToast(`Probe ingested locally (demo): ${payload.target} ${payload.latency_ms}ms`, "info");
+        return;
+      }
+      try {
+        const res = await fetch(`${apiBase()}/api/ingest`, {
+          method: "POST",
+          headers: authHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify(payload),
+        });
+        if (res.status === 401) {
+          authToken = "";
+          sessionStorage.removeItem("netpulse_auth_token");
+          showLogin(true);
+          return;
+        }
+        if (!res.ok) {
+          const err = await res.text();
+          showToast(`Ingest failed (HTTP ${res.status}): ${err}`, "error");
+          return;
+        }
+        const data = await res.json();
+        if (data.recovery) {
+          showToast(`Incident on ${data.target} — recovery: ${data.recovery.status}`, data.recovery.status === "skipped" ? "info" : "ok");
+        } else {
+          showToast(`Baseline probe accepted: ${data.target} (${payload.latency_ms}ms)`, "ok");
+        }
+        await poll();
+      } catch (e) {
+        demoMode = true;
+        localIngest(payload);
+        showToast("API unreachable — switched to In-Browser Demo Mode.", "error");
+      }
+    }
+
+    document.getElementById("btn-spike").addEventListener("click", () => {
+      sendProbe({ target: "edge-gateway-hyd", latency_ms: 285.4, error_rate: 0.3, dry_run: true });
+    });
+    document.getElementById("btn-normal").addEventListener("click", () => {
+      const targets = ["core-router-01", "edge-gateway-hyd", "auth-service"];
+      const target = targets[Math.floor(Math.random() * targets.length)];
+      const latency = Number((18 + Math.random() * 14).toFixed(2));
+      sendProbe({ target, latency_ms: latency, error_rate: 0.0, dry_run: true });
+    });
+    document.getElementById("btn-clear").addEventListener("click", async () => {
+      if (demoMode) {
+        demoIncidents = [];
+        renderIncidents(demoIncidents);
+        renderMetrics(Object.values(demoTargets), demoIncidents, COOLDOWN_S);
+        showToast("Cleared demo incident log.", "info");
+        return;
+      }
+      try {
+        const response = await fetch(`${apiBase()}/api/incidents`, {
+          method: "DELETE",
+          headers: authHeaders(),
+        });
+        if (!response.ok) throw new Error("Could not clear incidents");
+        await poll();
+        showToast("Cleared in-memory incident log. Persisted Supabase incidents are unchanged.", "ok");
+      } catch {
+        showToast("Could not clear incidents on API.", "error");
+      }
+    });
+    document.getElementById("filter-target").addEventListener("change", () => poll());
+
+    function showTargetFormMessage(message, success) {
+      const el = document.getElementById("target-form-message");
+      el.textContent = message;
+      el.className = success
+        ? "mt-3 break-words rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300"
+        : "mt-3 break-words rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-300";
+    }
+
+    function apiErrorMessage(data, status) {
+      const detail = data?.detail;
+      if (typeof detail === "string") return detail;
+      if (Array.isArray(detail)) {
+        const messages = detail.map(item => typeof item === "string" ? item : item?.msg).filter(Boolean);
+        if (messages.length) return messages.join("; ");
+      }
+      return `Request failed (HTTP ${status})`;
+    }
+
+    function suggestTargetName(address) {
+      let url;
+      try {
+        url = new URL(address.includes("://") ? address : `http://${address}`);
+      } catch (error) {
+        if (error instanceof TypeError) return "";
+        throw error;
+      }
+      const hostname = url.hostname.replace(/^\[|\]$/g, "");
+      const base = hostname.includes(":") ? hostname.replace(/:/g, "-") : hostname.split(".")[0];
+      const cleaned = base.toLowerCase()
+        .replace(/[^a-z0-9._-]+/g, "-")
+        .replace(/^[._-]+|[._-]+$/g, "")
+        .slice(0, 60);
+      if (!cleaned || !/[a-z0-9]/.test(cleaned)) return "";
+
+      const existing = new Set(liveTargets.map(target => target.target.toLowerCase()));
+      if (!existing.has(cleaned)) return cleaned;
+      for (let suffix = 2; suffix < 1000; suffix += 1) {
+        const ending = `-${suffix}`;
+        const candidate = `${cleaned.slice(0, 60 - ending.length)}${ending}`;
+        if (!existing.has(candidate)) return candidate;
+      }
+      return "";
+    }
+
+    document.getElementById("target-add-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (demoMode) {
+        showTargetFormMessage("Connect to the authenticated API before adding a target.", false);
+        return;
+      }
+      const form = event.currentTarget;
+      const submit = form.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      try {
+        const name = document.getElementById("target-name").value.trim();
+        const address = document.getElementById("target-address").value.trim();
+        const response = await fetch(`${apiBase()}/api/targets`, {
+          method: "POST",
+          headers: authHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ name, address }),
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          const message = apiErrorMessage(data, response.status);
+          const suggestion = response.status === 409 && /target with this name already exists/i.test(message)
+            ? suggestTargetName(address)
+            : "";
+          if (suggestion && suggestion.toLowerCase() !== name.toLowerCase()) {
+            document.getElementById("target-name").value = suggestion;
+            showTargetFormMessage(
+              `Name "${name}" is already used. Suggested unique name "${suggestion}" is filled in; click Add again.`,
+              false,
+            );
+            return;
+          }
+          throw new Error(message);
+        }
+        form.reset();
+        await poll();
+        showTargetFormMessage(`Added ${data.target.name}. Probing will begin automatically.`, true);
+      } catch (error) {
+        showTargetFormMessage(error.message || "Could not add target.", false);
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    document.getElementById("targets-grid").addEventListener("click", async (event) => {
+      const button = event.target.closest("[data-remove-target]");
+      if (!button || button.disabled) return;
+      button.disabled = true;
+      try {
+        const name = button.dataset.removeTarget;
+        const response = await fetch(`${apiBase()}/api/targets/${encodeURIComponent(name)}`, {
+          method: "DELETE",
+          headers: authHeaders(),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(apiErrorMessage(data, response.status));
+        await poll();
+        showTargetFormMessage(`Removed ${data.removed}.`, true);
+      } catch (error) {
+        button.disabled = false;
+        showTargetFormMessage(error.message || "Could not remove target.", false);
+      }
+    });
+
+    // Chatbot widget logic (live POST /api/chat with local fallback)
+    function formatSimpleMarkdown(str) {
+      return escapeHtml(str)
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code class='bg-slate-950 px-1 rounded'>$1</code>")
+        .replace(/\n/g, "<br>");
+    }
+
+    function renderChatMessage(message) {
+      const box = document.getElementById("chat-messages");
+      const wrap = document.createElement("div");
+      if (message.role === "user") {
+        wrap.className = "bg-cyan-600/30 border border-cyan-500/30 text-cyan-100 rounded-xl px-3 py-2 ml-6";
+        wrap.textContent = message.text;
+      } else {
+        wrap.className = "bg-slate-800 text-slate-200 rounded-xl px-3 py-2 mr-4";
+        const badge = message.sourceLabel
+          ? `<div class="text-[9px] text-slate-400 mt-1">${escapeHtml(message.sourceLabel)}</div>`
+          : "";
+        wrap.innerHTML = formatSimpleMarkdown(message.text) + badge;
+      }
+      box.appendChild(wrap);
+    }
+
+    function appendChat(role, text, sourceLabel = "") {
+      const message = { role, text, sourceLabel };
+      chatMessages.push(message);
+      renderChatMessage(message);
+      const box = document.getElementById("chat-messages");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderChatTranscript(messages) {
+      const box = document.getElementById("chat-messages");
+      box.replaceChildren();
+      messages.forEach(message => renderChatMessage(message));
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderChatHistory() {
+      const panel = document.getElementById("chat-history-view");
+      if (!chatHistory.length) {
+        panel.innerHTML = '<p class="rounded-xl bg-slate-900 p-3 text-slate-400">No cleared conversations yet. Clear a chat to save it to this tab&apos;s history.</p>';
+        return;
+      }
+
+      panel.innerHTML = chatHistory.map((conversation, index) => {
+        const firstUserMessage = conversation.messages.find(message => message.role === "user");
+        const title = firstUserMessage
+          ? firstUserMessage.text.slice(0, 70)
+          : "Conversation";
+        const timestamp = new Date(conversation.createdAt).toLocaleString();
+        const transcript = conversation.messages.map(message => {
+          if (message.role === "user") {
+            return `<div class="rounded-xl border border-cyan-500/20 bg-cyan-950/40 px-3 py-2 text-cyan-100"><p class="mb-1 text-[10px] text-cyan-300">You</p>${escapeHtml(message.text)}</div>`;
+          }
+          const badge = message.sourceLabel
+            ? `<div class="mt-1 text-[9px] text-slate-400">${escapeHtml(message.sourceLabel)}</div>`
+            : "";
+          return `<div class="rounded-xl bg-slate-800 px-3 py-2 text-slate-200">${formatSimpleMarkdown(message.text)}${badge}</div>`;
+        }).join("");
+        return `
+          <details class="rounded-xl border border-slate-800 bg-slate-900">
+            <summary class="min-h-11 cursor-pointer px-3 py-2 text-xs text-cyan-200">
+              <span class="font-medium">${escapeHtml(title)}</span>
+              <span class="mt-1 block text-[10px] text-slate-500">${escapeHtml(timestamp)} · Chat ${chatHistory.length - index}</span>
+            </summary>
+            <div class="space-y-2 border-t border-slate-800 p-3">${transcript}</div>
+          </details>
+        `;
+      }).join("");
+    }
+
+    function setChatHistoryOpen(open) {
+      chatHistoryOpen = open;
+      document.getElementById("chat-messages").classList.toggle("hidden", open);
+      document.getElementById("chat-history-view").classList.toggle("hidden", !open);
+      document.getElementById("chat-chips").classList.toggle("hidden", open);
+      document.getElementById("chat-input").disabled = open;
+      document.querySelector('#chat-form button[type="submit"]').disabled = open;
+      const button = document.getElementById("chat-history-toggle");
+      button.textContent = open ? "Back to Chat" : "History";
+      button.setAttribute("aria-expanded", String(open));
+      if (open) renderChatHistory();
+    }
+
+    function clearChatConversation() {
+      const hasUserMessages = chatMessages.some(message => message.role === "user");
+      if (hasUserMessages) {
+        chatHistory.unshift({
+          createdAt: new Date().toISOString(),
+          messages: chatMessages.map(message => ({ ...message })),
+        });
+        if (chatHistory.length > 20) chatHistory.length = 20;
+      }
+      chatGeneration += 1;
+      removeTyping();
+      chatMessages = [{ ...CHAT_WELCOME }];
+      renderChatTranscript(chatMessages);
+      if (chatHistoryOpen) renderChatHistory();
+      showToast(
+        hasUserMessages
+          ? "Chat cleared. This conversation is saved in History for this tab."
+          : "There is no conversation to clear yet.",
+        hasUserMessages ? "ok" : "info",
+      );
+    }
+
+    function appendTyping() {
+      const box = document.getElementById("chat-messages");
+      const wrap = document.createElement("div");
+      wrap.id = "chat-typing";
+      wrap.className = "w-fit rounded-xl bg-slate-800 px-3 py-2 mr-4";
+      wrap.innerHTML = '<span class="chat-typing" aria-label="Assistant is typing"><span></span><span></span><span></span></span>';
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function removeTyping() {
+      document.getElementById("chat-typing")?.remove();
+    }
+
+    function localChatReply(msg) {
+      const q = msg.toLowerCase();
+      if (/^(hi|hello|hey|good morning|good evening)[!.\s]*$/.test(q)) {
+        return "Hello! I am the **NetPulse AI Assistant**. I can report live targets, incidents, latency, error rates, Z-scores, and recovery cooldown.";
+      }
+      const mathMatch = q.match(/^what is\s+(\d+(?:\.\d+)?)\s*([+\-*/])\s*(\d+(?:\.\d+)?)\s*\??$/);
+      if (mathMatch) {
+        const left = Number(mathMatch[1]);
+        const right = Number(mathMatch[3]);
+        const op = mathMatch[2];
+        const result = op === "+" ? left + right
+          : op === "-" ? left - right
+          : op === "*" ? left * right
+          : op === "/" ? (right === 0 ? null : left / right)
+          : null;
+        return result === null ? "Division by zero is not defined." : `The answer is **${result}**.`;
+      }
+      if (/thank (you|s)/.test(q)) {
+        return "You are welcome.";
+      }
+      if (/(movie name|movies name|movie names|any movie|any movies|recommend a movie|suggest a movie)/.test(q)) {
+        return "Here are some popular movie suggestions:\n1. **Inception** - science fiction thriller\n2. **The Dark Knight** - action and drama\n3. **Interstellar** - science fiction and adventure\n4. **The Shawshank Redemption** - drama\n5. **Forrest Gump** - drama and comedy\n6. **Avatar** - science fiction and adventure";
+      }
+      if (q.includes("capital") && q.includes("india")) {
+        return "The capital of India is **New Delhi**.";
+      }
+      if (q.includes("capital") && (q.includes("usa") || q.includes("united states"))) {
+        return "The capital of the United States is **Washington, D.C.**.";
+      }
+      if (q.includes("your name") || q.includes("who are you")) {
+        return "I am the **NetPulse AI Assistant**, an English-first assistant for this monitoring dashboard.";
+      }
+      if (/(what are you doing|what do you do|can you do|your purpose)/.test(q)) {
+        return "I monitor and explain the live NetPulse dashboard. I can report target health, latency, error rate, Z-score, incident history, and recovery status.";
+      }
+      if (/(kisne|kaun banaya|who made|who built|creator|author|pankaj|banaya)/.test(q)) {
+        return "**NetPulse AI** was created by **Er. Pankaj Kumar** under the MIT License in 2026. It provides zero-cost website, API, and network monitoring with automated recovery.";
+      }
+      if (/(fayda|fayde|benefit|advantage|why use|kyu use)/.test(q)) {
+        return "**NetPulse AI benefits:**\n1. 24/7 website, API, and network monitoring\n2. Groq AI or rule-based root-cause analysis\n3. Cooldown-protected safe recovery\n4. Free-tier deployment support\n5. Full fallback operation without API keys";
+      }
+      if (/(kaise kaam|how it works|how does|workflow|working|kya karte)/.test(q)) {
+        return "**How it works:**\n1. Probes send latency and error-rate telemetry to `POST /api/ingest`.\n2. The Z-score detector identifies anomalies.\n3. The analyzer determines the probable root cause.\n4. The recovery engine applies a cooldown-safe dry-run or webhook action.";
+      }
+      if (/(status|live|health|incident|kitne|target)/.test(q)) {
+        const targets = demoMode ? Object.values(demoTargets) : liveTargets;
+        const incidents = demoMode ? demoIncidents : liveIncidents;
+        const healthy = targets.filter(t => t.status === "healthy").length;
+        const degraded = targets.filter(t => t.status === "degraded").length;
+        const warming = targets.filter(t => t.status === "warming_up").length;
+        const targetLines = targets.map(t =>
+          `- **${t.target}**: ${t.status}, ${t.last_latency_ms} ms, error ${(Number(t.last_error_rate || 0) * 100).toFixed(0)}%, Z-score ${t.z_score}, cooldown ${t.cooldown_remaining_s || 0}s`
+        ).join("\n");
+        return `**Current Live Status:**\n- Monitored Targets: **${targets.length}** (${healthy} healthy, ${warming} warming up, ${degraded} degraded)\n- Incidents Logged: **${incidents.length}**\n- Recovery Cooldown: **${COOLDOWN_S}s** per target${targetLines ? `\n${targetLines}` : ""}`;
+      }
+      if (/(matlab|kya hai|what is|about|meaning|kya kaam|purpose|website)/.test(q)) {
+        return "**NetPulse AI** is an AI-powered monitoring dashboard for websites, APIs, and networks. It detects latency spikes, analyzes probable root causes, and supports safe automated recovery.";
+      }
+      if (/^(tell me|tell|please tell me|help|explain)$/i.test(q)) {
+        return "Please specify what you want to know. You can ask about live status, monitored targets, incidents, the recovery cooldown, who created this website, or how it works.";
+      }
+      return "Please tell me more specifically what you want to know. Try: **What is the live status?**, **Show monitored targets**, **How does it work?**, or **Who created this website?**";
+    }
+
+    async function sendChat(msg) {
+      const clean = msg.trim();
+      if (!clean) return;
+      const generation = chatGeneration;
+      appendChat("user", clean);
+      if (demoMode) {
+        appendTyping();
+        setTimeout(() => {
+          if (generation !== chatGeneration) return;
+          removeTyping();
+          appendChat("bot", localChatReply(clean), "Demo Knowledge Base");
+        }, 420);
+        return;
+      }
+      appendTyping();
+      try {
+        const res = await fetch(`${apiBase()}/api/chat`, {
+          method: "POST",
+          headers: authHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ message: clean }),
+        });
+        if (generation !== chatGeneration) return;
+        if (res.status === 401) {
+          removeTyping();
+          authToken = "";
+          sessionStorage.removeItem("netpulse_auth_token");
+          showLogin(true);
+          return;
+        }
+        if (!res.ok) throw new Error("chat error");
+        const data = await res.json();
+        if (generation !== chatGeneration) return;
+        removeTyping();
+        appendChat("bot", data.reply, data.source === "groq" ? "Groq AI" : "Knowledge Base");
+      } catch {
+        if (generation !== chatGeneration) return;
+        removeTyping();
+        appendChat("bot", localChatReply(clean), "Local Fallback");
+      }
+    }
+
+    document.getElementById("chat-toggle").addEventListener("click", () => {
+      document.getElementById("chat-panel").classList.toggle("hidden");
+    });
+    document.getElementById("chat-close").addEventListener("click", () => {
+      setChatHistoryOpen(false);
+      document.getElementById("chat-panel").classList.add("hidden");
+    });
+    document.getElementById("chat-history-toggle").addEventListener("click", () => {
+      setChatHistoryOpen(!chatHistoryOpen);
+    });
+    document.getElementById("chat-clear").addEventListener("click", clearChatConversation);
+    document.getElementById("chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("chat-input");
+      sendChat(inp.value);
+      inp.value = "";
+    });
+    document.querySelectorAll(".chat-chip").forEach(btn => {
+      btn.addEventListener("click", () => sendChat(btn.textContent));
+    });
+
+    function setAuthTab(tab) {
+      const loginForm = document.getElementById("login-form");
+      const registerForm = document.getElementById("register-form");
+      const loginTab = document.getElementById("auth-tab-login");
+      const registerTab = document.getElementById("auth-tab-register");
+      const registering = tab === "register";
+      if (registering && !registrationEnabled) return;
+      loginForm.classList.toggle("hidden", registering);
+      registerForm.classList.toggle("hidden", !registering);
+      loginTab.className = registering
+        ? "min-h-11 rounded-md py-2 text-xs font-semibold text-slate-400 hover:text-white"
+        : "min-h-11 rounded-md bg-cyan-600 py-2 text-xs font-semibold text-white";
+      registerTab.className = registering
+        ? "min-h-11 rounded-md bg-cyan-600 py-2 text-xs font-semibold text-white"
+        : "min-h-11 rounded-md py-2 text-xs font-semibold text-slate-400 hover:text-white";
+    }
+
+    async function loadPublicConfig() {
+      try {
+        const response = await fetch(`${apiBase()}/api/config`);
+        if (!response.ok) throw new Error("Could not load public configuration");
+        const config = await response.json();
+        authEnabled = config.auth_enabled !== false;
+        registrationEnabled = config.allow_registration === true;
+      } catch {
+        registrationEnabled = false;
+      }
+      document.getElementById("auth-tab-register").classList.toggle("hidden", !registrationEnabled);
+    }
+
+    async function initializeDashboard() {
+      await loadPublicConfig();
+      await checkAuth();
+    }
+
+    document.getElementById("auth-tab-login").addEventListener("click", () => setAuthTab("login"));
+    document.getElementById("auth-tab-register").addEventListener("click", () => setAuthTab("register"));
+
+    document.getElementById("login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const username = document.getElementById("auth-username").value.trim();
+      const password = document.getElementById("auth-password").value;
+      const errorEl = document.getElementById("auth-error");
+      errorEl.classList.add("hidden");
+      try {
+        const res = await fetch(`${apiBase()}/api/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Login failed");
+        authToken = data.access_token;
+        sessionStorage.setItem("netpulse_auth_token", authToken);
+        document.getElementById("btn-logout").classList.remove("hidden");
+        showLogin(false);
+        await poll();
+      } catch (err) {
+        errorEl.textContent = err.message || "Login failed";
+        errorEl.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("register-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const username = document.getElementById("register-username").value.trim();
+      const password = document.getElementById("register-password").value;
+      const errorEl = document.getElementById("register-error");
+      errorEl.classList.add("hidden");
+      try {
+        const res = await fetch(`${apiBase()}/api/auth/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Registration failed");
+        document.getElementById("auth-username").value = username;
+        document.getElementById("auth-password").value = "";
+        setAuthTab("login");
+        showToast(`Account created for ${username}. Sign in now.`, "ok");
+      } catch (err) {
+        errorEl.textContent = err.message || "Registration failed";
+        errorEl.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+      try {
+        await fetch(`${apiBase()}/api/auth/logout`, {
+          method: "POST",
+          headers: authHeaders(),
+        });
+      } catch {}
+      authToken = "";
+      sessionStorage.removeItem("netpulse_auth_token");
+      document.getElementById("btn-logout").classList.add("hidden");
+      showLogin(true);
+    });
+
+    initializeDashboard();
+    setInterval(() => {
+      if (!authEnabled || authToken) poll();
+    }, 3000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: netpulse-ai-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: RECOVERY_COOLDOWN_SECONDS
+        value: "60"
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: ALLOW_REGISTRATION
+        value: "false"
+      - key: AUTH_ENABLED
+        value: "true"
+      - key: AUTH_USERNAME
+        sync: false
+      - key: AUTH_PASSWORD
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: AUTOPROBE_ENABLED
+        value: "true"
+      - key: AUTOPROBE_INTERVAL
+        value: "5"
+      - key: AUTOPROBE_TARGETS
+        value: "dns-cloudflare=1.1.1.1:443,dns-google=8.8.8.8:443"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
