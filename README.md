@@ -3,11 +3,11 @@
 \<h1 align="center">⚡ NetPulse AI\</h1>
 
 \<p align="center">
-&#x20; \<b>Intelligent Website, API & Network Monitoring Platform\</b>
+&#x20; \<strong>Intelligent Website, API & Network Monitoring Platform\</strong>
 \</p>
 
 \<p align="center">
-&#x20; Monitor endpoints, detect anomalies, investigate incidents with AI, and automate recovery.
+&#x20; AI-Powered Monitoring • Anomaly Detection • Root-Cause Analysis • Automated Recovery
 \</p>
 
 \<p align="center">
@@ -19,142 +19,107 @@
 
 ## 📌 About
 
-NetPulse AI is an intelligent monitoring platform designed to monitor websites, APIs, and TCP endpoints. It uses rolling Z-score anomaly detection to identify unusual performance behavior, Groq-powered AI to analyze potential root causes, and webhook-based automation to support incident recovery.
+NetPulse AI is an intelligent monitoring platform designed to monitor websites, APIs, and network endpoints. It combines statistical anomaly detection, AI-powered root-cause analysis, and automated recovery workflows to help identify performance issues and respond to incidents efficiently.
 
-The platform also includes a monitoring dashboard, rule-based fallback analysis, and optional Supabase persistence.
+The platform integrates Groq AI for incident analysis, rule-based fallback mechanisms, webhook-based recovery, and an interactive monitoring dashboard.
 
-## ✨ Features
+## ✨ Key Features
 
-- **Multi-Target Monitoring:** Monitor HTTP, HTTPS, and TCP endpoints.
-- **Anomaly Detection:** Identify unusual latency patterns using rolling Z-score analysis.
-- **AI-Powered Analysis:** Use Groq AI to investigate detected anomalies and provide root-cause insights.
-- **Rule-Based Fallback:** Continue analysis when AI services are unavailable.
+- **Multi-Target Monitoring:** Monitor websites, APIs, and TCP network endpoints.
+- **Anomaly Detection:** Identify unusual response-time patterns using rolling Z-score analysis.
+- **AI Root-Cause Analysis:** Analyze detected anomalies using Groq AI.
+- **Rule-Based Fallback:** Maintain incident analysis when AI services are unavailable.
 - **Automated Recovery:** Trigger webhook-based recovery actions with cooldown protection.
-- **Interactive Dashboard:** View monitoring status, response times, and incident information.
-- **Persistent Storage:** Optional Supabase PostgreSQL integration.
-- **Docker Support:** Run the application in a containerized environment.
-- **Testing:** Automated tests using Pytest.
-- **CI Workflow:** GitHub Actions integration.
+- **Interactive Dashboard:** Monitor endpoint health, performance, incidents, and recovery activity.
+- **Secure Authentication:** Bearer-session authentication and login rate limiting.
+- **Incident Persistence:** Optional Supabase PostgreSQL integration.
+- **Docker Support:** Containerized application deployment.
+- **Automated Testing:** Pytest-based testing and GitHub Actions workflows.
 
-## 🧠 Anomaly Detection
+## 🧠 Anomaly Detection Engine
 
-NetPulse AI uses a rolling statistical baseline to identify unusual response-time behavior.
+NetPulse AI uses rolling statistical analysis to identify unusual endpoint response-time behavior.
 
-\<ul>
-&#x20; \<li>Maintains a rolling history of up to 50 latency samples.\</li>
-&#x20; \<li>Uses a five-sample warm-up period before anomaly evaluation.\</li>
-&#x20; \<li>Calculates Z-scores to identify unusual latency deviations.\</li>
-&#x20; \<li>Uses a configurable threshold of 2.5 for anomaly detection.\</li>
-&#x20; \<li>Maintains independent baselines for individual monitoring targets.\</li>
-&#x20; \<li>Applies a noise floor to reduce false-positive alerts.\</li>
-\</ul>
+- Maintains a rolling baseline of up to 50 latency samples.
+- Uses a five-sample warm-up period.
+- Calculates Z-scores to detect unusual latency deviations.
+- Uses a threshold of 2.5 for anomaly detection.
+- Maintains independent statistical baselines for monitoring targets.
+- Applies a noise floor to help reduce false-positive alerts.
 
-## 🤖 AI-Powered Root Cause Analysis
+## 🤖 AI-Powered Root-Cause Analysis
 
-NetPulse AI integrates Groq AI to analyze detected monitoring anomalies.
+Groq AI integration helps investigate detected monitoring anomalies and generate incident insights.
 
-- Generates AI-powered incident insights.
-- Helps identify possible causes of performance degradation.
-- Uses rule-based analysis when AI analysis is unavailable.
-- Tracks the analysis source as `groq` or `rule_based_fallback`.
+- AI-powered incident analysis.
+- Potential root-cause identification.
+- Automatic rule-based fallback when AI analysis is unavailable.
+- Analysis source tracking through `groq` and `rule_based_fallback`.
 
 ## 🔄 Automated Recovery
 
-The platform supports automated recovery through webhook integration.
+NetPulse AI supports controlled recovery workflows through configurable webhooks.
 
-- Triggers configured webhook actions.
-- Uses cooldown protection to prevent repeated recovery attempts.
-- Supports dry-run execution.
-- Uses asynchronous locking to protect recovery operations.
-- Tracks recovery outcomes, including successful and failed executions.
+- Webhook-based recovery execution.
+- Cooldown protection against repeated recovery attempts.
+- Dry-run support.
+- Asynchronous locking for recovery operations.
+- Execution status tracking for successful and failed recovery actions.
 
 ## 🛠️ Technology Stack
 
-\<table>
-&#x20; \<tr>
-&#x20;   \<th>Category\</th>
-&#x20;   \<th>Technologies\</th>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td>Backend\</td>
-&#x20;   \<td>Python, FastAPI\</td>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td>AI Integration\</td>
-&#x20;   \<td>Groq AI\</td>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td>Database\</td>
-&#x20;   \<td>Supabase, PostgreSQL\</td>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td>Frontend\</td>
-&#x20;   \<td>HTML, CSS, JavaScript\</td>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td>Monitoring\</td>
-&#x20;   \<td>HTTP, HTTPS, TCP Probes\</td>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td>Containerization\</td>
-&#x20;   \<td>Docker\</td>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td>Testing\</td>
-&#x20;   \<td>Pytest\</td>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td>CI/CD\</td>
-&#x20;   \<td>GitHub Actions\</td>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td>Deployment\</td>
-&#x20;   \<td>Render\</td>
-&#x20; \</tr>
-\</table>
+| Category         | Technologies           |
+| ---------------- | ---------------------- |
+| Backend          | Python, FastAPI        |
+| AI Integration   | Groq AI                |
+| Database         | Supabase, PostgreSQL   |
+| Frontend         | HTML, CSS, JavaScript  |
+| Monitoring       | HTTP, HTTPS, TCP       |
+| Containerization | Docker, Docker Compose |
+| Testing          | Pytest                 |
+| CI/CD            | GitHub Actions         |
+| Deployment       | Render                 |
 
-## 🏗️ Project Architecture
+## 🏗️ Project Structure
 
-\<pre>
-NetPulse AI
+```text
+NetPulse/
 │
-├── Monitoring Engine
-│   ├── HTTP / HTTPS Monitoring
-│   ├── TCP Monitoring
-│   └── Response Time Tracking
+├── .github/
+│   └── workflows/
 │
-├── Anomaly Detection
-│   ├── Rolling Baseline
-│   ├── Z-Score Calculation
-│   └── Anomaly Identification
+├── backend/
+│   ├── app/
+│   ├── tests/
+│   └── requirements.txt
 │
-├── AI Analysis
-│   ├── Groq AI Integration
-│   └── Rule-Based Fallback
+├── frontend/
+│   ├── HTML
+│   ├── CSS
+│   └── JavaScript
 │
-├── Recovery Engine
-│   ├── Webhook Integration
-│   ├── Cooldown Protection
-│   └── Dry-Run Support
+├── supabase/
+│   └── Database configuration
 │
-├── Dashboard
-│   ├── Monitoring Status
-│   ├── Performance Insights
-│   └── Incident Information
-│
-└── Database
-&#x20;   └── Supabase / PostgreSQL
-\</pre>
+├── .dockerignore
+├── .env.example
+├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
+├── render.yaml
+├── LICENSE
+└── README.md
+```
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-Make sure you have the following installed:
+Make sure you have installed:
 
 - Python 3.11 or later
 - Git
-- Docker (optional)
+- Docker Desktop (optional)
 
 ### 1. Clone the Repository
 
@@ -162,19 +127,46 @@ Make sure you have the following installed:
 git clone https://github.com/pankajkumar952/NetPulse.git
 ```
 
-### 2. Navigate to the Project Directory
+### 2. Navigate to the Project
 
 ```bash
 cd NetPulse
 ```
 
-### 3. Create a Virtual Environment
+### 3. Configure Environment Variables
+
+Create your environment file using the example configuration:
+
+**Windows PowerShell**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**Linux / macOS**
 
 ```bash
+cp .env.example .env
+```
+
+Configure the required credentials in `.env` according to `.env.example`.
+
+Typical integrations include:
+
+- Groq API credentials.
+- Supabase project URL.
+- Supabase service key.
+
+Keep all credentials private. Never commit your `.env` file to GitHub.
+
+### 4. Install Backend Dependencies
+
+```bash
+cd backend
 python -m venv venv
 ```
 
-Activate the environment:
+Activate the virtual environment.
 
 **Windows PowerShell**
 
@@ -188,78 +180,77 @@ Activate the environment:
 source venv/bin/activate
 ```
 
-### 4. Install Dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure Environment Variables
+### 5. Run the Backend
 
-Create a `.env` file in the project root and configure the credentials required by your setup.
-
-```env
-GROQ_API_KEY=your_groq_api_key
-
-SUPABASE_URL=your_supabase_url
-SUPABASE_KEY=your_supabase_key
-```
-
-Supabase configuration is optional. Keep your API keys and credentials private. Never commit your `.env` file to GitHub.
-
-### 6. Run the Application
-
-Start the FastAPI application using the project's application entry point:
+From the `backend` directory:
 
 ```bash
-uvicorn main:app --reload
+uvicorn app.main:app --reload
 ```
 
-If your application entry point has a different module name, replace `main` with that module name.
-
-Open the application at:
+The backend will be available at:
 
 ```text
 http://127.0.0.1:8000
 ```
 
+### 6. Run with Docker
+
+You can also start the application using Docker Compose from the project root:
+
+```bash
+docker compose up --build
+```
+
+To stop the containers:
+
+```bash
+docker compose down
+```
+
 ## 🧪 Testing
 
-Run the automated test suite using:
+Run the backend test suite from the backend directory:
 
 ```bash
 pytest
 ```
 
-## 🔐 Security Considerations
+## 🔐 Security
 
-- Uses bearer-token-based session authentication.
-- Includes login rate limiting.
-- Registration is disabled by default.
-- Validates and revalidates monitoring target DNS information.
-- Does not automatically follow HTTP redirects.
-- Keeps sensitive credentials outside the source code.
+- Bearer-session authentication.
+- Login rate limiting.
+- Registration disabled by default.
+- Monitoring target DNS validation and revalidation.
+- HTTP redirects are not automatically followed.
+- Sensitive credentials are stored through environment variables.
 
 ## 🌐 Live Demo
 
 \<p align="center">
 &#x20; \<a href="[https://netpulse-ai-api.onrender.com/](https://netpulse-ai-api.onrender.com/)">
-&#x20;   \<b>🚀 Explore NetPulse AI\</b>
+&#x20;   \<strong>🚀 Explore NetPulse AI\</strong>
 &#x20; \</a>
 \</p>
 
 ## 👨‍💻 Author
 
-\<p align="center">   \<b>Er. Pankaj Kumar\</b>   \<br>   \<a href="[https://github.com/pankajkumar952](https://github.com/pankajkumar952)">GitHub\</a> •   \<a href="[https://www.linkedin.com/in/pankaj-kumar-0b82a8238/](https://www.linkedin.com/in/pankaj-kumar-0b82a8238/)">LinkedIn\</a> \</p>
+\<p align="center">   \<strong>Er. Pankaj Kumar\</strong>   \<br>   \<a href="[https://github.com/pankajkumar952](https://github.com/pankajkumar952)">GitHub\</a> •   \<a href="[https://www.linkedin.com/in/pankaj-kumar-0b82a8238/](https://www.linkedin.com/in/pankaj-kumar-0b82a8238/)">LinkedIn\</a> \</p>
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
 \<p align="center">
-&#x20; \<b>Built with ❤️ by Er. Pankaj Kumar\</b>
+&#x20; \<strong>Built with ❤️ by Er. Pankaj Kumar\</strong>
 &#x20; \<br>
 &#x20; \<i>Making monitoring smarter with AI and automation.\</i>
 \</p>
