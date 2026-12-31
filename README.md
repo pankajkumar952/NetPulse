@@ -1,57 +1,74 @@
 # ⚡ NetPulse AI — Intelligent Website, API & Network Monitoring
 
-\<p align="center">
-&#x20; \<b>Detect Early. Understand Faster. Recover Smarter.\</b>
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/NetPulse-AI-00C9A7?style=for-the-badge&logo=activitypub&logoColor=white" />
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/Groq-AI-orange?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Supabase-Database-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" />
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" />
+</p>
 
-\<p align="center">
-&#x20; AI-powered monitoring platform combining statistical anomaly detection, intelligent root-cause analysis, and automated recovery.
-\</p>
+<p align="center">
+  <b>Detect Early. Understand Faster. Recover Smarter.</b>
+</p>
 
-\<p align="center">
-&#x20; \<a href="[https://github.com/pankajkumar952/NetPulse](https://github.com/pankajkumar952/NetPulse)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub-NetPulse_AI-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-NetPulse_AI-181717?style=for-the-badge\&logo=github)" />
-&#x20; \</a>
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/AI-Groq-orange?style=for-the-badge](https://img.shields.io/badge/AI-Groq-orange?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/Database-Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white](https://img.shields.io/badge/Database-Supabase-3ECF8E?style=for-the-badge\&logo=supabase\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)" />
-\</p>
+<p align="center">
+  An intelligent monitoring and incident management platform that combines statistical anomaly detection, AI-powered root-cause analysis, and automated recovery.
+</p>
+
+<p align="center">
+  <a href="https://github.com/pankajkumar952/NetPulse">
+    <img src="https://img.shields.io/badge/Explore%20Repository-NetPulse%20AI-181717?style=for-the-badge&logo=github" />
+  </a>
+</p>
 
 ---
 
 ## 🌐 Overview
 
-**NetPulse AI** is an AI-powered monitoring and incident management platform designed to monitor websites, APIs, and network endpoints.
+**NetPulse AI** is an intelligent monitoring platform designed to monitor websites, APIs, and network endpoints while identifying unusual performance patterns and potential infrastructure failures.
 
-It goes beyond traditional monitoring by combining rolling Z-score anomaly detection with AI-powered root-cause analysis and cooldown-guarded automated recovery.
+Unlike traditional monitoring systems, NetPulse AI goes beyond simply detecting failures. It combines:
 
-The platform identifies unusual performance patterns, investigates potential causes using Groq AI, and supports recovery through configurable webhooks.
+- 📡 Continuous website, API, and TCP monitoring.
+- 📊 Rolling Z-score statistical anomaly detection.
+- 🤖 Groq-powered AI root-cause analysis.
+- 🧠 Automatic rule-based fallback analysis.
+- 🔄 Cooldown-protected automated recovery.
+- 📈 Interactive monitoring and incident dashboard.
+- 💾 Persistent incident management using Supabase.
+
+The goal is to transform monitoring from passive alerting into intelligent incident detection, investigation, and recovery.
 
 ## ✨ Key Features
 
-| Feature                   | Description                                             |
-| ------------------------- | ------------------------------------------------------- |
-| 📡 Continuous Monitoring  | Monitor websites, APIs, and TCP endpoints.              |
-| 📊 Anomaly Detection      | Rolling Z-score detection with statistical baselines.   |
-| 🤖 AI Root-Cause Analysis | Groq-powered incident investigation.                    |
-| 🧠 Intelligent Fallback   | Rule-based analysis when AI is unavailable.             |
-| 🔄 Automated Recovery     | Cooldown-protected webhook recovery.                    |
-| 📈 Monitoring Dashboard   | Track target health, incidents, and recovery activity.  |
-| 🔐 Authentication         | Secure bearer-session authentication and rate limiting. |
-| 💾 Incident Persistence   | Optional Supabase PostgreSQL integration.               |
-| 🐳 CI/CD Integration      | Docker build checks and GitHub Actions automation.      |
+| Feature | Description |
+|---|---|
+| 📡 Continuous Monitoring | Monitor HTTP, HTTPS, and TCP endpoints. |
+| 📊 Anomaly Detection | Detect unusual latency patterns using rolling Z-scores. |
+| 🤖 AI Root-Cause Analysis | Investigate incidents using Groq AI. |
+| 🧠 Intelligent Fallback | Rule-based analysis when AI is unavailable. |
+| 🔄 Automated Recovery | Execute configurable recovery webhooks. |
+| 🛡️ Recovery Protection | Prevent repeated recovery attempts using cooldowns and locks. |
+| 📈 Interactive Dashboard | Visualize target health, incidents, and recovery activity. |
+| 🔐 Authentication | Bearer-session authentication and login rate limiting. |
+| 💾 Incident Persistence | Optional Supabase PostgreSQL integration. |
+| 🐳 Containerization | Docker-based application deployment. |
+| ⚙️ CI/CD | Automated validation using GitHub Actions. |
 
 ---
 
 ## 🧠 Core Capabilities
 
-### 1. Statistical Anomaly Detection
+### 1. 📊 Statistical Anomaly Detection
 
-Implemented in `backend/app/detector.py`.
+**Implementation:** `backend/app/detector.py`
 
-NetPulse AI uses rolling statistical analysis to identify unusual monitoring behavior.
+NetPulse AI uses rolling statistical analysis to identify abnormal monitoring behavior.
+
+**Detection mechanism:**
 
 - Rolling baseline using `deque(maxlen=50)`.
 - Z-score anomaly threshold of `2.5`.
@@ -59,87 +76,97 @@ NetPulse AI uses rolling statistical analysis to identify unusual monitoring beh
 - Independent baseline tracking for each target.
 - Noise-floor protection to reduce false positives.
 
-**Noise floor calculation:**
+**Noise-floor calculation:**
 
 ```python
 max(raw_std, avg * 0.05, 1.0)
 ```
 
-This approach helps identify abnormal latency patterns while avoiding unnecessary alerts when baseline measurements remain stable.
+This approach identifies unusual latency variations while reducing false alerts caused by extremely stable baseline measurements.
 
-### 2. AI-Powered Root-Cause Analysis
+### 2. 🤖 AI-Powered Root-Cause Analysis
 
-Implemented in `backend/app/analyzer.py`.
+**Implementation:** `backend/app/analyzer.py`
 
-Uses Groq's `openai/gpt-oss-20b` model to analyze monitoring incidents and generate potential root-cause explanations.
+Integrates Groq AI using the `openai/gpt-oss-20b` model to investigate monitoring incidents and generate potential root-cause explanations.
 
 **Intelligent fallback mechanism:**
 
 - Uses Groq when `GROQ_API_KEY` is configured.
 - Automatically switches to deterministic rule-based analysis when AI is unavailable.
-- Reports the analysis source through `analysis_source`.
+- Tracks the analysis source through `analysis_source`.
 
-Supported analysis sources:
+**Supported analysis sources:**
 
 - `groq`
 - `rule_based_fallback`
 
-### 3. Cooldown-Guarded Automated Recovery
+This ensures that incident analysis remains available even when the external AI service cannot be accessed.
 
-Implemented in `backend/app/recovery.py`.
+### 3. 🔄 Cooldown-Guarded Automated Recovery
 
-Provides controlled recovery operations to prevent repeated recovery attempts.
+**Implementation:** `backend/app/recovery.py`
+
+Provides controlled recovery operations through configurable webhooks.
+
+**Key mechanisms:**
 
 - Atomic per-target locking using `asyncio.Lock`.
 - Configurable recovery cooldown.
 - Dry-run recovery simulation.
 - Webhook-based recovery execution.
 - HTTP 2xx responses marked as `executed`.
-- Non-2xx responses and errors marked as `failed`.
+- Non-2xx responses and execution errors marked as `failed`.
 
-### 4. Continuous Website & Network Monitoring
+These protections help prevent duplicate recovery operations and uncontrolled execution attempts.
+
+### 4. 🌍 Website, API & Network Monitoring
 
 Supports multiple monitoring target types:
 
 - HTTP endpoints.
 - HTTPS endpoints.
 - TCP host and port combinations.
-- Configured infrastructure targets.
+- Environment-configured infrastructure targets.
 - User-added monitoring targets.
 
-Security protections include:
+**Security protections:**
 
 - HTTP redirects are not followed.
 - DNS validation for user-added HTTP targets.
 - DNS revalidation before every probe.
 - Configurable maximum monitoring targets.
 
-Only monitor endpoints and infrastructure you own or are authorized to test.
+> Only monitor endpoints and infrastructure you own or are authorized to test.
 
-### 5. Incident Management & Persistence
+### 5. 💾 Incident Management & Persistence
 
-Optional Supabase PostgreSQL integration provides incident persistence.
+Optional Supabase PostgreSQL integration provides persistent incident storage.
 
 - Saves monitoring incidents.
 - Restores persisted incidents after application restarts.
 - Supports local operation without Supabase.
 - Prevents repeated incident processing through configurable cooldowns.
 
-### 6. Interactive Monitoring Dashboard
+### 6. 📈 Interactive Monitoring Dashboard
 
-A standalone, zero-build frontend built using HTML, CSS, and JavaScript.
+A standalone frontend built with HTML, CSS, and JavaScript.
+
+**Dashboard capabilities:**
 
 - Demo Mode without a backend connection.
 - Live FastAPI backend connectivity.
 - Target health monitoring.
 - Incident history.
-- Target management.
+- Monitoring target management.
 - Recovery activity tracking.
 - HTML escaping through `escapeHtml()` for XSS protection.
 
 ---
 
 ## 🏗️ System Architecture
+
+NetPulse AI follows a modular architecture connecting monitoring, statistical detection, AI analysis, recovery, and incident storage.
 
 ```mermaid
 flowchart TD
@@ -169,23 +196,34 @@ flowchart TD
     J --> O
 ```
 
+### 🔁 Monitoring Workflow
+
+1. Collect telemetry from configured monitoring targets.
+2. Calculate rolling statistical baselines.
+3. Detect anomalies using Z-score analysis.
+4. Generate incident analysis using Groq AI or rule-based fallback.
+5. Execute recovery operations according to configured policies.
+6. Store incident information when persistence is enabled.
+7. Display monitoring status and incident history on the dashboard.
+
 ---
 
 ## 🛠️ Technology Stack
 
-| Category             | Technologies                |
-| -------------------- | --------------------------- |
-| Programming Language | Python                      |
-| Backend Framework    | FastAPI                     |
-| AI Integration       | Groq API, GPT-OSS-20B       |
-| Anomaly Detection    | Rolling Statistics, Z-score |
-| Database             | SQLite, Supabase PostgreSQL |
-| Frontend             | HTML5, CSS3, JavaScript     |
-| Authentication       | Bearer Sessions             |
-| Async Processing     | Python asyncio              |
-| Testing              | Pytest                      |
-| DevOps               | Docker, GitHub Actions      |
-| Deployment           | Render                      |
+| Category | Technologies |
+|---|---|
+| Programming Language | Python 3.11+ |
+| Backend Framework | FastAPI |
+| AI Integration | Groq API, GPT-OSS-20B |
+| Anomaly Detection | Rolling Statistics, Z-score |
+| Database | SQLite, Supabase PostgreSQL |
+| Frontend | HTML5, CSS3, JavaScript |
+| Authentication | Bearer Sessions |
+| Async Processing | Python asyncio |
+| Testing | Pytest |
+| Containerization | Docker |
+| CI/CD | GitHub Actions |
+| Deployment | Render |
 
 ---
 
@@ -228,13 +266,17 @@ NetPulse/
 
 ## 🚀 Getting Started
 
+Follow these steps to run NetPulse AI locally.
+
 ### Prerequisites
 
-- Python 3.11 or later
-- Git
-- Web browser
-- Groq API key (optional)
-- Supabase account (optional)
+Make sure you have:
+
+- Python 3.11 or later.
+- Git.
+- A modern web browser.
+- Groq API key (optional).
+- Supabase account (optional).
 
 ### 1. Clone the Repository
 
@@ -303,9 +345,9 @@ INCIDENT_COOLDOWN_SECONDS=60
 ALLOWED_ORIGINS=
 ```
 
-**Security Note:**
+**🔐 Security Guidelines**
 
-- Set a unique and strong `AUTH_PASSWORD`.
+- Use a unique and strong admin password.
 - Never commit your `.env` file.
 - Never expose API keys or database service credentials.
 - Groq and Supabase integrations are optional.
@@ -318,9 +360,9 @@ Run from the `backend` directory:
 uvicorn app.main:app --reload --port 8000
 ```
 
-Open the dashboard:
+Open the monitoring dashboard:
 
-[**http://127.0.0.1:8000/**](http://127.0.0.1:8000/)
+**http://127.0.0.1:8000/**
 
 FastAPI automatically serves the frontend dashboard.
 
@@ -342,42 +384,44 @@ python probe_runner.py --interval 5
 
 ---
 
-## ⚙️ Configuration
+## ⚙️ Configuration Reference
 
-| Environment Variable        | Purpose                              |
-| --------------------------- | ------------------------------------ |
-| `GROQ_API_KEY`              | Enables AI-powered analysis          |
-| `SUPABASE_URL`              | Supabase project URL                 |
-| `SUPABASE_SERVICE_KEY`      | Supabase service credentials         |
-| `AUTOPROBE_ENABLED`         | Enables automatic monitoring         |
-| `AUTOPROBE_INTERVAL`        | Monitoring interval in seconds       |
-| `AUTOPROBE_TARGETS`         | Default TCP monitoring targets       |
-| `RECOVERY_COOLDOWN_SECONDS` | Recovery cooldown duration           |
-| `INCIDENT_COOLDOWN_SECONDS` | Incident processing cooldown         |
-| `MAX_TARGETS`               | Maximum number of monitoring targets |
-| `ALLOWED_ORIGINS`           | Allowed browser origins              |
+| Environment Variable | Purpose |
+|---|---|
+| `GROQ_API_KEY` | Enables AI-powered incident analysis. |
+| `SUPABASE_URL` | Supabase project URL. |
+| `SUPABASE_SERVICE_KEY` | Supabase service credentials. |
+| `AUTOPROBE_ENABLED` | Enables automatic monitoring. |
+| `AUTOPROBE_INTERVAL` | Monitoring interval in seconds. |
+| `AUTOPROBE_TARGETS` | Default TCP monitoring targets. |
+| `RECOVERY_COOLDOWN_SECONDS` | Recovery cooldown duration. |
+| `INCIDENT_COOLDOWN_SECONDS` | Incident processing cooldown. |
+| `MAX_TARGETS` | Maximum monitoring targets. |
+| `ALLOWED_ORIGINS` | Allowed browser origins. |
 
 ---
 
 ## 🔌 API Endpoints
 
-| Method | Endpoint                       | Description                        |
-| ------ | ------------------------------ | ---------------------------------- |
-| GET    | `/`                            | Serves monitoring dashboard        |
-| GET    | `/health`                      | Public application health          |
-| GET    | `/api/config`                  | Public UI configuration            |
-| GET    | `/api/metrics`                 | Target metrics and recovery counts |
-| GET    | `/api/targets`                 | Latest target status               |
-| POST   | `/api/targets`                 | Add monitoring target              |
-| DELETE | `/api/targets/{name}`          | Remove user-added target           |
-| GET    | `/api/incidents`               | Retrieve recent incidents          |
-| DELETE | `/api/incidents`               | Clear in-memory incident log       |
-| POST   | `/api/recovery/reset/{target}` | Reset target recovery cooldown     |
-| POST   | `/api/ingest`                  | Submit monitoring telemetry        |
+NetPulse AI exposes RESTful endpoints through FastAPI.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Serves monitoring dashboard. |
+| GET | `/health` | Public application health. |
+| GET | `/api/config` | Public UI configuration. |
+| GET | `/api/metrics` | Target metrics and recovery counts. |
+| GET | `/api/targets` | Latest target status. |
+| POST | `/api/targets` | Add monitoring target. |
+| DELETE | `/api/targets/{name}` | Remove user-added target. |
+| GET | `/api/incidents` | Retrieve recent incidents. |
+| DELETE | `/api/incidents` | Clear in-memory incident log. |
+| POST | `/api/recovery/reset/{target}` | Reset target recovery cooldown. |
+| POST | `/api/ingest` | Submit monitoring telemetry. |
 
 **Authentication:** Protected endpoints require a valid bearer session.
 
-**Incident deletion:** The DELETE `/api/incidents` endpoint clears the in-memory incident log only. Existing Supabase records remain unchanged and may reappear after a restart.
+**Important:** The `DELETE /api/incidents` endpoint clears the in-memory incident log only. Existing Supabase records remain unchanged and may reappear after an application restart.
 
 ---
 
@@ -422,10 +466,10 @@ The configured GitHub Actions workflow performs:
 
 ## ☁️ Deployment
 
-### Deploy on Render
+### Deploy Using Render
 
 1. Push the project to GitHub.
-2. Sign in to [Render](https://render.com/).
+2. Visit [Render](https://render.com/).
 3. Select **New + → Blueprint**.
 4. Connect your repository: `pankajkumar952/NetPulse`.
 5. Render detects the existing `render.yaml`.
@@ -440,7 +484,7 @@ The configured GitHub Actions workflow performs:
 3. Execute `supabase/schema.sql`.
 4. Configure `SUPABASE_URL` and `SUPABASE_SERVICE_KEY`.
 
-**Deployment Considerations:**
+### Deployment Considerations
 
 Render's free filesystem is ephemeral. SQLite sessions and dashboard-added targets can be lost after restarts.
 
@@ -452,7 +496,7 @@ Render's free filesystem is ephemeral. SQLite sessions and dashboard-added targe
 
 ## 🔐 Security
 
-NetPulse AI includes multiple security mechanisms:
+NetPulse AI incorporates multiple security mechanisms:
 
 - Strong admin password validation.
 - Login rate limiting.
@@ -463,7 +507,9 @@ NetPulse AI includes multiple security mechanisms:
 - DNS revalidation before monitoring probes.
 - No automatic HTTP redirect following.
 - Per-target recovery locks.
-- Configurable cooldown protection.
+- Configurable recovery cooldown protection.
+
+Security is treated as an essential part of monitoring and automated recovery.
 
 ---
 
@@ -481,11 +527,18 @@ NetPulse AI includes multiple security mechanisms:
 
 ## 👨‍💻 Author
 
-**Er. Pankaj Kumar**
-
-Full Stack Developer | Software Engineer | AI Enthusiast
-
-\<p align="center">   \<a href="[https://github.com/pankajkumar952](https://github.com/pankajkumar952)">     \<img src="[https://img.shields.io/badge/GitHub-Pankaj%20Kumar-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Pankaj%20Kumar-181717?style=for-the-badge\&logo=github)" />   \</a>   \<a href="[https://www.linkedin.com/in/pankaj-kumar-0b82a8238/](https://www.linkedin.com/in/pankaj-kumar-0b82a8238/)">     \<img src="[https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge\&logo=linkedin)" />   \</a> \</p>
+<p align="center">
+  <b>Er. Pankaj Kumar</b>
+  <br/>
+  Full Stack Developer | Software Engineer | AI Enthusiast
+  <br/><br/>
+  <a href="https://github.com/pankajkumar952">
+    <img src="https://img.shields.io/badge/GitHub-Pankaj%20Kumar-181717?style=for-the-badge&logo=github" />
+  </a>
+  <a href="https://www.linkedin.com/in/pankaj-kumar-0b82a8238/">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" />
+  </a>
+</p>
 
 **Repository:** [NetPulse AI – GitHub](https://github.com/pankajkumar952/NetPulse)
 
@@ -493,14 +546,16 @@ Full Stack Developer | Software Engineer | AI Enthusiast
 
 ## 📜 License
 
-This project is licensed under the MIT License.
+This project is licensed under the **MIT License**.
 
 Copyright © 2026 Er. Pankaj Kumar.
 
 ---
 
-\<p align="center">
-&#x20; \<b>⚡ NetPulse AI\</b>
-&#x20; \<br/>
-&#x20; \<i>Detect Early. Understand Faster. Recover Smarter.\</i>
-\</p>
+<p align="center">
+  <b>⚡ NetPulse AI</b>
+  <br/>
+  <i>Detect Early. Understand Faster. Recover Smarter.</i>
+  <br/><br/>
+  Made with ❤️ by <b>Er. Pankaj Kumar</b>
+</p>
