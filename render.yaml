@@ -12,7 +12,7 @@ services:
       - key: PYTHON_VERSION
         value: "3.11.11"
       - key: ALLOW_REGISTRATION
-        value: "false"
+        value: "true"
       - key: AUTH_ENABLED
         value: "true"
       - key: AUTH_USERNAME
